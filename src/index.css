@@ -1,0 +1,206 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+/* === Reset & Base === */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #0d0d1a;
+  color: #e0e0f0;
+  min-height: 100vh;
+}
+
+/* === Header === */
+.header {
+  display: flex;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: rgba(255,255,255,0.04);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #a78bfa;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  transition: color 0.2s;
+}
+.logo:hover { color: #c4b5fd; }
+
+/* === Page d'accueil === */
+.home {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+.home h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  background: linear-gradient(90deg, #a78bfa, #60a5fa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* === Grille === */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1.2rem;
+  margin-bottom: 2rem;
+}
+
+/* === Carte === */
+.card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.card:hover {
+  transform: translateY(-4px);
+  border-color: #a78bfa;
+  box-shadow: 0 8px 24px rgba(167,139,250,0.2);
+}
+.card img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.card-info { padding: 0.75rem; }
+.card-info h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.25rem; }
+.card-info p { font-size: 0.8rem; color: #9ca3af; }
+
+/* === Pagination === */
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  padding-bottom: 2rem;
+}
+.pagination button {
+  background: rgba(167,139,250,0.15);
+  border: 1px solid #a78bfa;
+  color: #a78bfa;
+  padding: 0.5rem 1.5rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.pagination button:hover:not(:disabled) {
+  background: #a78bfa;
+  color: #0d0d1a;
+}
+.pagination button:disabled { opacity: 0.3; cursor: not-allowed; }
+
+/* === États asynchrones === */
+.loader { text-align: center; font-size: 1.1rem; color: #a78bfa; padding: 3rem; }
+.error-msg { text-align: center; color: #f87171; padding: 2rem; font-weight: 600; }
+
+/* === Page de détail === */
+.detail {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+.detail-card {
+  display: flex;
+  gap: 2rem;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 2rem;
+}
+.detail-card img { width: 240px; flex-shrink: 0; object-fit: cover; }
+.detail-info { padding: 1.5rem; display: flex; flex-direction: column; gap: 0.6rem; }
+.detail-info h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, #a78bfa, #60a5fa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.detail-info p { font-size: 1rem; color: #d1d5db; }
+
+/* === Formulaire d'évaluation === */
+.evaluation {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 1.5rem;
+}
+.evaluation h2 { font-size: 1.2rem; margin-bottom: 1rem; color: #a78bfa; }
+
+.form { display: flex; flex-direction: column; gap: 1rem; }
+
+.field { display: flex; flex-direction: column; gap: 0.3rem; }
+.field label { font-size: 0.9rem; color: #9ca3af; }
+.field input,
+.field textarea {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+  color: #e0e0f0;
+  font-size: 0.95rem;
+  font-family: inherit;
+  transition: border-color 0.2s;
+}
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: #a78bfa;
+}
+.error { color: #f87171; font-size: 0.82rem; }
+
+.btn-submit {
+  align-self: flex-start;
+  background: linear-gradient(135deg, #a78bfa, #60a5fa);
+  border: none;
+  border-radius: 8px;
+  color: #0d0d1a;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 0.6rem 1.8rem;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.btn-submit:hover { opacity: 0.85; }
+
+/* === Modale === */
+.modal {
+  max-width: 420px;
+  width: 90%;
+  background: #1a1a2e;
+  border: 1px solid #a78bfa;
+  border-radius: 16px;
+  padding: 2rem;
+  color: #e0e0f0;
+}
+.modal::backdrop { background: rgba(0,0,0,0.7); }
+.modal h3 { font-size: 1.3rem; margin-bottom: 1rem; color: #a78bfa; }
+.modal ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.5rem; }
+.modal li { font-size: 0.95rem; }
+
+.btn-close {
+  background: transparent;
+  border: 1px solid #a78bfa;
+  color: #a78bfa;
+  border-radius: 8px;
+  padding: 0.4rem 1.2rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.btn-close:hover { background: #a78bfa; color: #0d0d1a; }
+
+/* === Responsive === */
+@media (max-width: 600px) {
+  .detail-card { flex-direction: column; }
+  .detail-card img { width: 100%; }
+}
